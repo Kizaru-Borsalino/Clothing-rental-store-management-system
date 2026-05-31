@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking của tôi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <h2>Booking của tôi</h2>
+        <a class="btn" th:href="@{/customer/bookings/new}">+ Tạo booking</a>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <div th:if="${#lists.isEmpty(bookings)}" class="card">
+        <p>Bạn chưa có booking nào.</p>
+    </div>
+    <div th:each="booking : ${bookings}" class="card booking-card">
+        <div class="grid-3">
+            <p><strong>Mã booking:</strong> <span th:text="${booking.id}"></span></p>
+            <p><strong>Ngày bắt đầu:</strong> <span th:text="${booking.startDate}"></span></p>
+            <p><strong>Ngày kết thúc:</strong> <span th:text="${booking.endDate}"></span></p>
+        </div>
+        <p><strong>Trạng thái:</strong> <span th:text="${booking.status}"></span></p>
+        <p><strong>Tiền cọc:</strong> <span th:text="${#numbers.formatDecimal(booking.deposit, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></span></p>
+        <p><strong>Ghi chú:</strong> <span th:text="${booking.note}"></span></p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="detail : ${booking.details}">
+                    <td th:text="${detail.clothing.name}"></td>
+                    <td th:text="${detail.quantity}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

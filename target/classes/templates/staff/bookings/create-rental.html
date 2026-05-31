@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo phiếu thuê từ booking</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container narrow">
+    <div class="card">
+        <h2>Tạo phiếu thuê từ booking #[[${booking.id}]]</h2>
+        <p class="error" th:if="${formError}" th:text="${formError}"></p>
+
+        <div class="summary-grid two-columns">
+            <div><strong>Khách hàng:</strong> <span th:text="${booking.customer.fullName}"></span></div>
+            <div><strong>Ngày đặt:</strong> <span th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}"></span></div>
+            <div><strong>Ngày bắt đầu:</strong> <span th:text="${booking.startDate}"></span></div>
+            <div><strong>Ngày kết thúc:</strong> <span th:text="${booking.endDate}"></span></div>
+            <div><strong>Tiền cọc:</strong> <span th:text="${#numbers.formatDecimal(booking.deposit, 0, 'COMMA', 0, 'POINT')}"></span></div>
+            <div><strong>Ghi chú:</strong> <span th:text="${booking.note}"></span></div>
+        </div>
+
+        <div class="table-wrap compact-space">
+            <table>
+                <thead>
+                <tr>
+                    <th>Quần áo</th>
+                    <th>Số lượng</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="detail : ${booking.details}">
+                    <td th:text="${detail.clothing.name + ' - ' + detail.clothing.size + ' - ' + detail.clothing.color}"></td>
+                    <td th:text="${detail.quantity}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <form th:action="@{/staff/bookings/create-rental}" th:object="${rentalSlipForm}" method="post" class="form-grid two-columns">
+            <input type="hidden" th:field="*{bookingId}">
+
+            <div class="form-field">
+                <label>Hình thức thuê</label>
+                <select th:field="*{rentalMethod}">
+                    <option value="TRUC_TIEP">TRUC_TIEP</option>
+                    <option value="ONLINE">ONLINE</option>
+                </select>
+                <small class="error" th:errors="*{rentalMethod}"></small>
+            </div>
+
+            <div class="form-field">
+                <label>Trạng thái phiếu thuê</label>
+                <select th:field="*{status}">
+                    <option value="DANG_THUE">DANG_THUE</option>
+                    <option value="CHO_THANH_TOAN">CHO_THANH_TOAN</option>
+                </select>
+                <small class="error" th:errors="*{status}"></small>
+            </div>
+
+            <div class="form-field full-span">
+                <label>Khuyến mãi áp dụng</label>
+                <select th:field="*{promotionId}">
+                    <option value="">-- Không áp dụng --</option>
+                    <option th:each="item : ${promotions}" th:value="${item.id}" th:text="${item.name + ' (' + item.promotionType + ' - ' + item.value + ')'}"></option>
+                </select>
+            </div>
+
+            <div class="form-actions full-span">
+                <a class="btn btn-light" th:href="@{/staff/bookings}">Quay lại</a>
+                <button class="btn" type="submit">Tạo phiếu thuê</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo doanh thu</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Vai trò nhân viên</span>
+            <h2>Báo cáo doanh thu</h2>
+        </div>
+    </div>
+
+    <div class="card compact-card">
+        <form th:action="@{/staff/reports/revenue}" method="get" class="form-grid three-columns">
+            <div class="form-field">
+                <label>Từ ngày</label>
+                <input type="date" name="fromDate" th:value="${fromDate}">
+            </div>
+            <div class="form-field">
+                <label>Đến ngày</label>
+                <input type="date" name="toDate" th:value="${toDate}">
+            </div>
+            <div class="form-actions align-end">
+                <button class="btn btn-secondary" type="submit">Xem báo cáo</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="summary-grid four-columns compact-space">
+        <div class="metric-card">
+            <span class="metric-label">Số hóa đơn</span>
+            <strong th:text="${#lists.size(rows)}"></strong>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Tổng doanh thu</span>
+            <strong th:text="${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 0, 'POINT')}"></strong>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã hóa đơn</th>
+                <th>Phiếu thuê</th>
+                <th>Khách hàng</th>
+                <th>Phương thức</th>
+                <th>Trạng thái</th>
+                <th>Tổng tiền</th>
+                <th>Ngày lập</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${rows}">
+                <td th:text="${row.invoiceId}"></td>
+                <td th:text="${row.rentalSlipId}"></td>
+                <td th:text="${row.customerName}"></td>
+                <td th:text="${row.paymentMethod}"></td>
+                <td th:text="${row.status}"></td>
+                <td th:text="${#numbers.formatDecimal(row.totalAmount, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${#temporals.format(row.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(rows)}">
+                <td colspan="7" class="empty-cell">Chưa có dữ liệu doanh thu trong khoảng thời gian này.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

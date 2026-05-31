@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hóa đơn</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Vai trò nhân viên</span>
+            <h2>Tạo hóa đơn và theo dõi thanh toán</h2>
+        </div>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="error" th:if="${formError}" th:text="${formError}"></p>
+
+    <div class="card compact-card">
+        <h3>Tạo hóa đơn mới</h3>
+        <form th:action="@{/staff/invoices/create}" th:object="${invoiceForm}" method="post" class="form-grid two-columns">
+            <div class="form-field full-span">
+                <label>Chọn phiếu thuê chưa có hóa đơn</label>
+                <select th:field="*{rentalSlipId}">
+                    <option value="">-- Chọn phiếu thuê --</option>
+                    <option th:each="item : ${rentalSlips}" th:value="${item.id}" th:text="${'#' + item.id + ' - ' + item.customer.fullName + ' - ' + #numbers.formatDecimal(item.totalAmount, 0, 'COMMA', 0, 'POINT')} "></option>
+                </select>
+                <small class="error" th:errors="*{rentalSlipId}"></small>
+            </div>
+            <div class="form-field">
+                <label>Phương thức thanh toán</label>
+                <select th:field="*{paymentMethod}">
+                    <option value="TIEN_MAT">TIEN_MAT</option>
+                    <option value="CHUYEN_KHOAN">CHUYEN_KHOAN</option>
+                    <option value="THE">THE</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Trạng thái hóa đơn</label>
+                <select th:field="*{status}">
+                    <option value="PAID">PAID</option>
+                    <option value="UNPAID">UNPAID</option>
+                </select>
+            </div>
+            <div class="form-actions full-span">
+                <button class="btn" type="submit">Tạo hóa đơn</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã hóa đơn</th>
+                <th>Phiếu thuê</th>
+                <th>Khách hàng</th>
+                <th>Tổng tiền</th>
+                <th>Phương thức</th>
+                <th>Trạng thái</th>
+                <th>Ngày lập</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${invoices}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.rentalSlip.id}"></td>
+                <td th:text="${item.rentalSlip.customer.fullName}"></td>
+                <td th:text="${#numbers.formatDecimal(item.totalAmount, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${item.paymentMethod}"></td>
+                <td th:text="${item.status}"></td>
+                <td th:text="${#temporals.format(item.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Phiếu thuê</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Vai trò nhân viên</span>
+            <h2>Danh sách phiếu thuê</h2>
+        </div>
+        <a class="btn btn-light" th:href="@{/staff/bookings}">Tạo từ booking</a>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Khách hàng</th>
+                <th>Nhân viên</th>
+                <th>Ngày thuê</th>
+                <th>Ngày trả dự kiến</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${rentalSlips}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.customer.fullName}"></td>
+                <td th:text="${item.employee.fullName}"></td>
+                <td th:text="${item.rentDate}"></td>
+                <td th:text="${item.expectedReturnDate}"></td>
+                <td th:text="${#numbers.formatDecimal(item.totalAmount, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${item.status}"></td>
+                <td class="actions">
+                    <a class="btn-small" th:href="@{'/staff/rentals/' + ${item.id}}">Chi tiết</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

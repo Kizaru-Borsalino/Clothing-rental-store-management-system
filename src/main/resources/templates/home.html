@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Rental Shop</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<section class="hero container" sec:authorize="isAnonymous()">
+    <div>
+        <span class="eyebrow">Website quản lý cho đồ án Oracle</span>
+        <h1>Web cửa hàng quần áo cho thuê</h1>
+        <p>Đăng nhập theo vai trò khách hàng hoặc nhân viên, quản lý danh mục, quần áo và booking trên cùng một hệ thống.</p>
+        <div class="hero-actions">
+            <a class="btn" th:href="@{/register}">Đăng ký khách hàng</a>
+            <a class="btn btn-secondary" th:href="@{/login}">Đăng nhập</a>
+        </div>
+    </div>
+   <div class="card glass-card">
+        <h3>STK</h3>
+        <ul class="feature-list">
+            <li>32354976908 VCB</li>
+            <li>Shop Rental</li>
+    
+        </ul>
+    </div>
+</section>
+
+<section class="container dashboard-grid" sec:authorize="hasRole('STAFF')">
+    <div class="dashboard-panel dashboard-main">
+        <span class="eyebrow">Bảng điều khiển nhân viên</span>
+        <h1>Quản lý cửa hàng nhanh hơn</h1>
+        <p>Trang chủ của nhân viên chỉ giữ các mục cần thao tác: quần áo, loại quần áo và dữ liệu hiện có trong hệ thống.</p>
+        <div class="hero-actions">
+            <a class="btn" th:href="@{/staff/clothes}">Quản lý quần áo</a>
+            <a class="btn btn-secondary" th:href="@{/staff/categories}">Loại quần áo</a>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Tổng mẫu quần áo</div>
+        <div class="stat-number" th:text="${clothingCount}">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Đang hoạt động</div>
+        <div class="stat-number" th:text="${activeClothes}">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Loại quần áo</div>
+        <div class="stat-number" th:text="${categoryCount}">0</div>
+    </div>
+</section>
+
+<section class="container dashboard-grid" sec:authorize="hasRole('CUSTOMER')">
+    <div class="dashboard-panel dashboard-main">
+        <span class="eyebrow">Không gian khách hàng</span>
+        <h1>Chọn đồ và tạo booking</h1>
+        <p>Bạn có thể xem ảnh quần áo, giá thuê, số lượng còn lại và tạo booking trực tiếp từ hệ thống.</p>
+        <div class="hero-actions">
+            <a class="btn" th:href="@{/customer/catalog}">Xem danh mục thuê</a>
+            <a class="btn btn-secondary" th:href="@{/customer/bookings}">Booking của tôi</a>
+        </div>
+    </div>
+    <div class="card tip-card">
+        <h3>Mẹo sử dụng</h3>
+        <p>Chọn trước mẫu cần thuê trong danh mục, sau đó vào màn hình booking để đặt nhiều sản phẩm cùng lúc.</p>
+    </div>
+</section>
+</body>
+</html>

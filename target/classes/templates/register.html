@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container narrow">
+    <div class="card">
+        <h2>Đăng ký khách hàng</h2>
+        <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+        <form th:action="@{/register}" th:object="${registerRequest}" method="post" class="form-grid">
+            <label>Username</label>
+            <input type="text" th:field="*{username}">
+            <small class="error" th:errors="*{username}"></small>
+
+            <label>Mật khẩu</label>
+            <input type="password" th:field="*{password}">
+            <small class="error" th:errors="*{password}"></small>
+
+            <label>Họ tên</label>
+            <input type="text" th:field="*{fullName}">
+            <small class="error" th:errors="*{fullName}"></small>
+
+            <label>Số điện thoại</label>
+            <input type="text" th:field="*{phone}">
+            <small class="error" th:errors="*{phone}"></small>
+
+            <label>CCCD</label>
+            <input type="text" th:field="*{citizenId}">
+            <small class="error" th:errors="*{citizenId}"></small>
+
+            <label>Địa chỉ</label>
+            <input type="text" th:field="*{address}">
+
+            <button class="btn" type="submit">Tạo tài khoản</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

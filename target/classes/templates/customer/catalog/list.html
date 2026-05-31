@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh mục thuê</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Danh mục đang cho thuê</span>
+            <h2>Chọn mẫu quần áo phù hợp</h2>
+        </div>
+        <a class="btn" th:href="@{/customer/bookings/new}">Tạo booking</a>
+    </div>
+
+    <div class="info-banner" th:if="${infoMessage}" th:text="${infoMessage}"></div>
+    <div class="filter-bar card compact-card">
+        <form th:action="@{/customer/catalog}" method="get" class="filter-form">
+            <div class="form-field inline-field">
+                <label for="customerCategoryId">Lọc theo loại quần áo</label>
+                <select id="customerCategoryId" name="categoryId">
+                    <option value="">Tất cả loại</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${selectedCategoryId != null and selectedCategoryId == c.id}"></option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-secondary" type="submit">Lọc</button>
+                <a class="btn btn-light" th:href="@{/customer/catalog}">Bỏ lọc</a>
+            </div>
+        </form>
+    </div>
+    <div class="catalog-grid">
+        <div class="catalog-card" th:each="item : ${clothes}">
+            <div class="catalog-image-wrap">
+                <img th:if="${item.imagePath != null and !#strings.isEmpty(item.imagePath)}" class="catalog-image" th:src="@{${item.imagePath}}" alt="Ảnh quần áo">
+                <div th:if="${item.imagePath == null or #strings.isEmpty(item.imagePath)}" class="catalog-image placeholder-image large">Chưa có ảnh</div>
+            </div>
+            <div class="catalog-content">
+                <h3 th:text="${item.name}"></h3>
+                <p><strong>Loại:</strong> <span th:text="${item.category.name}"></span></p>
+                <p><strong>Kích cỡ:</strong> <span th:text="${item.size}"></span></p>
+                <p><strong>Màu:</strong> <span th:text="${item.color}"></span></p>
+                <p><strong>Giá thuê:</strong> <span th:text="${#numbers.formatDecimal(item.rentalPrice, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></span></p>
+                <p><strong>Số lượng:</strong> <span th:text="${item.totalQuantity}"></span></p>
+                <p><strong>Tình trạng:</strong> <span th:text="${item.condition}"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

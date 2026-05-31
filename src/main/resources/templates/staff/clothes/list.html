@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý quần áo</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Vai trò nhân viên</span>
+            <h2>Quản lý quần áo</h2>
+        </div>
+        <a class="btn" th:href="@{/staff/clothes/new}">+ Thêm quần áo</a>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <div class="info-banner" th:if="${infoMessage}" th:text="${infoMessage}"></div>
+    <div class="filter-bar card compact-card">
+        <form th:action="@{/staff/clothes}" method="get" class="filter-form">
+            <div class="form-field inline-field">
+                <label for="categoryId">Lọc theo loại quần áo</label>
+                <select id="categoryId" name="categoryId">
+                    <option value="">Tất cả loại</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${selectedCategoryId != null and selectedCategoryId == c.id}"></option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-secondary" type="submit">Lọc</button>
+                <a class="btn btn-light" th:href="@{/staff/clothes}">Bỏ lọc</a>
+            </div>
+        </form>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Ảnh</th>
+                <th>Tên</th>
+                <th>Loại</th>
+                <th>Kích cỡ</th>
+                <th>Màu</th>
+                <th>Giá thuê</th>
+                <th>Số lượng</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${clothes}">
+                <td th:text="${item.id}"></td>
+                <td>
+                    <div class="table-image-wrap">
+                        <img th:if="${item.imagePath != null and !#strings.isEmpty(item.imagePath)}" class="table-image" th:src="@{${item.imagePath}}" alt="Ảnh quần áo">
+                        <div th:if="${item.imagePath == null or #strings.isEmpty(item.imagePath)}" class="table-image placeholder-image">Chưa có ảnh</div>
+                    </div>
+                </td>
+                <td th:text="${item.name}"></td>
+                <td th:text="${item.category.name}"></td>
+                <td th:text="${item.size}"></td>
+                <td th:text="${item.color}"></td>
+                <td th:text="${#numbers.formatDecimal(item.rentalPrice, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${item.totalQuantity}"></td>
+                <td><span class="status-pill" th:text="${item.status}"></span></td>
+                <td class="actions">
+                    <a class="btn-small" th:href="@{'/staff/clothes/' + ${item.id} + '/edit'}">Sửa</a>
+                    <form th:action="@{'/staff/clothes/' + ${item.id} + '/delete'}" method="post">
+                        <button class="btn-small danger" type="submit">Xóa mềm</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

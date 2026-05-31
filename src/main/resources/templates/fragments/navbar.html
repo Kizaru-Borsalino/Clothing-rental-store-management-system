@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav class="nav" th:fragment="navbar">
+    <div class="container nav-inner">
+        <a class="brand" th:href="@{/}">Rental Shop</a>
+        <div class="menu">
+            <a th:href="@{/}">Trang chủ</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/clothes}">Quản lý quần áo</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/categories}">Loại quần áo</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/bookings}">Tạo phiếu thuê</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/invoices}">Hóa đơn</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/promotions}">Khuyến mãi</a>
+            <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/reports/revenue}">Báo cáo doanh thu</a>
+            <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/customer/catalog}">Danh mục thuê</a>
+            <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/customer/bookings}">Booking của tôi</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/register}">Đăng ký</a>
+            <span sec:authorize="hasRole('STAFF')" class="role-chip">Nhân viên</span>
+            <span sec:authorize="hasRole('CUSTOMER')" class="role-chip customer">Khách hàng</span>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="link-button">Đăng xuất</button>
+            </form>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

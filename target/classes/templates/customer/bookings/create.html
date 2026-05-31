@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo booking</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="card">
+        <h2>Tạo booking thuê quần áo</h2>
+        <p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+        <form th:action="@{/customer/bookings/save}" th:object="${bookingRequest}" method="post" class="form-grid">
+            <div class="grid-2">
+                <div>
+                    <label>Ngày bắt đầu</label>
+                    <input type="date" th:field="*{startDate}">
+                    <small class="error" th:errors="*{startDate}"></small>
+                </div>
+                <div>
+                    <label>Ngày kết thúc</label>
+                    <input type="date" th:field="*{endDate}">
+                    <small class="error" th:errors="*{endDate}"></small>
+                </div>
+            </div>
+
+            <label>Tiền cọc</label>
+            <input type="number" min="0" step="1000" th:field="*{deposit}">
+
+            <label>Ghi chú</label>
+            <textarea th:field="*{note}"></textarea>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Tồn kho</th>
+                        <th>Số lượng đặt</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item, stat : ${bookingRequest.items}">
+                        <td>
+                            <input type="hidden" th:field="*{items[__${stat.index}__].clothingId}">
+                            <input type="hidden" th:field="*{items[__${stat.index}__].clothingName}">
+                            <span th:text="${item.clothingName}"></span>
+                        </td>
+                        <td>
+                            <input type="hidden" th:field="*{items[__${stat.index}__].availableQuantity}">
+                            <span th:text="${item.availableQuantity}"></span>
+                        </td>
+                        <td>
+                            <input type="number" min="0" th:max="${item.availableQuantity}" th:field="*{items[__${stat.index}__].quantity}">
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn" type="submit">Lưu booking</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

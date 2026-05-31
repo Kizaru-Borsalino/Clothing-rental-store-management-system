@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking chờ xác nhận</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Vai trò nhân viên</span>
+            <h2>Booking chờ tạo phiếu thuê</h2>
+        </div>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã booking</th>
+                <th>Khách hàng</th>
+                <th>Ngày bắt đầu</th>
+                <th>Ngày kết thúc</th>
+                <th>Tiền cọc</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${bookings}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.customer.fullName}"></td>
+                <td th:text="${item.startDate}"></td>
+                <td th:text="${item.endDate}"></td>
+                <td th:text="${#numbers.formatDecimal(item.deposit, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${item.status}"></td>
+                <td class="actions">
+                    <a class="btn-small" th:href="@{'/staff/bookings/' + ${item.id} + '/create-rental'}">Tạo phiếu thuê</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(bookings)}">
+                <td colspan="7" class="empty-cell">Hiện chưa có booking chờ xác nhận.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

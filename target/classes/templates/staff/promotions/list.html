@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Khuyến mãi</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">Vai trò nhân viên</span>
+            <h2>Tạo khuyến mãi</h2>
+        </div>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="error" th:if="${formError}" th:text="${formError}"></p>
+
+    <div class="card compact-card">
+        <form th:action="@{/staff/promotions/create}" th:object="${promotionForm}" method="post" class="form-grid two-columns">
+            <div class="form-field full-span">
+                <label>Tên khuyến mãi</label>
+                <input type="text" th:field="*{name}">
+                <small class="error" th:errors="*{name}"></small>
+            </div>
+            <div class="form-field">
+                <label>Ngày bắt đầu</label>
+                <input type="date" th:field="*{startDate}">
+                <small class="error" th:errors="*{startDate}"></small>
+            </div>
+            <div class="form-field">
+                <label>Ngày kết thúc</label>
+                <input type="date" th:field="*{endDate}">
+                <small class="error" th:errors="*{endDate}"></small>
+            </div>
+            <div class="form-field">
+                <label>Loại khuyến mãi</label>
+                <select th:field="*{promotionType}">
+                    <option value="PERCENT">PERCENT</option>
+                    <option value="FIXED">FIXED</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Giá trị</label>
+                <input type="number" step="1000" min="0" th:field="*{value}">
+                <small class="error" th:errors="*{value}"></small>
+            </div>
+            <div class="form-actions full-span">
+                <button class="btn" type="submit">Tạo khuyến mãi</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên khuyến mãi</th>
+                <th>Loại</th>
+                <th>Giá trị</th>
+                <th>Thời gian</th>
+                <th>Trạng thái</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${promotions}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.name}"></td>
+                <td th:text="${item.promotionType}"></td>
+                <td th:text="${#numbers.formatDecimal(item.value, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${item.startDate + ' - ' + item.endDate}"></td>
+                <td th:text="${item.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

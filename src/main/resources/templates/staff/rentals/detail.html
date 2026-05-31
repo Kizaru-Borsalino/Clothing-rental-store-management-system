@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết phiếu thuê</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container narrow">
+    <div class="card">
+        <div class="page-header compact-header">
+            <h2>Phiếu thuê #[[${rentalSlip.id}]]</h2>
+            <a class="btn btn-light" th:href="@{/staff/rentals}">Quay lại</a>
+        </div>
+        <div class="summary-grid two-columns">
+            <div><strong>Khách hàng:</strong> <span th:text="${rentalSlip.customer.fullName}"></span></div>
+            <div><strong>Nhân viên:</strong> <span th:text="${rentalSlip.employee.fullName}"></span></div>
+            <div><strong>Ngày thuê:</strong> <span th:text="${rentalSlip.rentDate}"></span></div>
+            <div><strong>Ngày trả dự kiến:</strong> <span th:text="${rentalSlip.expectedReturnDate}"></span></div>
+            <div><strong>Tiền cọc:</strong> <span th:text="${#numbers.formatDecimal(rentalSlip.deposit, 0, 'COMMA', 0, 'POINT')}"></span></div>
+            <div><strong>Mức giảm giá:</strong> <span th:text="${#numbers.formatDecimal(rentalSlip.discountAmount, 0, 'COMMA', 0, 'POINT')}"></span></div>
+            <div><strong>Tổng tiền:</strong> <span th:text="${#numbers.formatDecimal(rentalSlip.totalAmount, 0, 'COMMA', 0, 'POINT')}"></span></div>
+            <div><strong>Trạng thái:</strong> <span th:text="${rentalSlip.status}"></span></div>
+        </div>
+        <div class="table-wrap compact-space">
+            <table>
+                <thead>
+                <tr>
+                    <th>Quần áo</th>
+                    <th>Đơn giá thuê</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="detail : ${rentalSlip.details}">
+                    <td th:text="${detail.clothing.name}"></td>
+                    <td th:text="${#numbers.formatDecimal(detail.rentalUnitPrice, 0, 'COMMA', 0, 'POINT')}"></td>
+                    <td th:text="${detail.quantity}"></td>
+                    <td th:text="${#numbers.formatDecimal(detail.lineTotal, 0, 'COMMA', 0, 'POINT')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

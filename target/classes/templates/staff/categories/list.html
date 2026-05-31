@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Loại quần áo</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <div class="page-header">
+        <h2>Loại quần áo</h2>
+        <a class="btn" th:href="@{/staff/categories/new}">+ Thêm loại</a>
+    </div>
+    <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <div class="info-banner" th:if="${infoMessage}" th:text="${infoMessage}"></div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên loại</th>
+                <th>Mô tả</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${categories}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.name}"></td>
+                <td th:text="${item.description}"></td>
+                <td th:text="${item.status}"></td>
+                <td class="actions">
+                    <a class="btn-small" th:href="@{'/staff/categories/' + ${item.id} + '/edit'}">Sửa</a>
+                    <form th:action="@{'/staff/categories/' + ${item.id} + '/delete'}" method="post">
+                        <button class="btn-small danger" type="submit">Xóa mềm</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

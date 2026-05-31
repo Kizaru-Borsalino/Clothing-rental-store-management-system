@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form quần áo</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container narrow">
+    <div class="card">
+        <h2 th:text="${clothingForm.id == null ? 'Thêm quần áo' : 'Cập nhật quần áo'}"></h2>
+        <p class="error" th:if="${uploadError}" th:text="${uploadError}"></p>
+        <form th:action="@{/staff/clothes/save}" th:object="${clothingForm}" method="post" enctype="multipart/form-data" class="form-grid two-columns">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{imagePath}">
+            <input type="hidden" th:field="*{versionNo}">
+
+            <div class="form-field full-span">
+                <label>Loại quần áo</label>
+                <select th:field="*{categoryId}">
+                    <option value="">-- Chọn loại --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                </select>
+                <small class="error" th:errors="*{categoryId}"></small>
+            </div>
+
+            <div class="form-field full-span">
+                <label>Tên quần áo</label>
+                <input type="text" th:field="*{name}">
+                <small class="error" th:errors="*{name}"></small>
+            </div>
+
+            <div class="form-field">
+                <label>Kích cỡ</label>
+                <input type="text" th:field="*{size}" placeholder="VD: S, M, L, XL">
+            </div>
+
+            <div class="form-field">
+                <label>Màu</label>
+                <input type="text" th:field="*{color}">
+            </div>
+
+            <div class="form-field">
+                <label>Giá thuê</label>
+                <input type="number" min="0" step="1000" th:field="*{rentalPrice}">
+                <small class="error" th:errors="*{rentalPrice}"></small>
+            </div>
+
+            <div class="form-field">
+                <label>Số lượng tổng</label>
+                <input type="number" min="0" th:field="*{totalQuantity}">
+                <small class="error" th:errors="*{totalQuantity}"></small>
+            </div>
+
+            <div class="form-field">
+                <label>Giá trị gốc</label>
+                <input type="number" min="0" step="1000" th:field="*{originalValue}">
+            </div>
+
+            <div class="form-field">
+                <label>Giá trị đền bù</label>
+                <input type="number" min="0" step="1000" th:field="*{compensationValue}">
+            </div>
+
+            <div class="form-field full-span">
+                <label>Tình trạng</label>
+                <textarea th:field="*{condition}" placeholder="Ví dụ: mới 90%, có ít vết nhỏ, sẵn sàng cho thuê..."></textarea>
+            </div>
+
+            <div class="form-field">
+                <label>Trạng thái</label>
+                <select th:field="*{status}">
+                    <option th:each="s : ${statuses}" th:value="${s.name()}" th:text="${s.name()}"></option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Ảnh quần áo</label>
+                <input type="file" name="imageFile" accept="image/png,image/jpeg,image/jpg,image/webp">
+                <small>Hỗ trợ JPG, PNG, WEBP. Có thể thêm sau nếu chưa có ảnh.</small>
+            </div>
+
+            <div class="form-field full-span" th:if="${clothingForm.imagePath != null and !#strings.isEmpty(clothingForm.imagePath)}">
+                <label>Ảnh hiện tại</label>
+                <img class="preview-image" th:src="@{${clothingForm.imagePath}}" alt="Ảnh quần áo hiện tại">
+            </div>
+
+            <div class="form-actions full-span">
+                <a class="btn btn-light" th:href="@{/staff/clothes}">Quay lại</a>
+                <button class="btn" type="submit">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

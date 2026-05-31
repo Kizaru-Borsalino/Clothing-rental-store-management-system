@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form loại quần áo</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container narrow">
+    <div class="card">
+        <h2 th:text="${categoryForm.id == null ? 'Thêm loại quần áo' : 'Cập nhật loại quần áo'}"></h2>
+        <p class="error" th:if="${formError}" th:text="${formError}"></p>
+        <form th:action="@{/staff/categories/save}" th:object="${categoryForm}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{versionNo}">
+
+            <label>Tên loại</label>
+            <input type="text" th:field="*{name}">
+            <small class="error" th:errors="*{name}"></small>
+
+            <label>Mô tả</label>
+            <textarea th:field="*{description}"></textarea>
+
+            <label>Trạng thái</label>
+            <select th:field="*{status}">
+                <option th:each="s : ${statuses}" th:value="${s.name()}" th:text="${s.name()}"></option>
+            </select>
+
+            <button class="btn" type="submit">Lưu</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
